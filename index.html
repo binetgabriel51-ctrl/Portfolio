@@ -33,6 +33,9 @@ h2{font-size:1.4rem;margin:0 0 16px}
 footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem}
 .view{display:none}.view.on{display:block}
 .back{display:inline-block;margin:28px 0 0;color:var(--accent);text-decoration:none;font-weight:600}
+.project-link{display:block;color:inherit;text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+.project-link:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card-more{margin-top:12px!important;color:var(--accent)!important;font-weight:650}
 .week{color:var(--accent);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
 .proof{margin-top:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:.85rem}
 .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
@@ -60,18 +63,25 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem}
 <section id="projets">
   <h2>Projets &amp; réalisations</h2>
   <div class="grid">
-    <div class="card">
-      <h3>Laboratoire GSB – infrastructure virtualisée</h3>
-      <p>Atelier de professionnalisation réalisé en binôme : mise en place d’un serveur sous Debian 12 avec Proxmox, gestion du stockage (SSD pour les machines virtuelles, disque dur pour les conteneurs) et configuration des réseaux virtuels dont une DMZ, avec un pare-feu pfSense virtualisé.</p>
-      <span class="tag">Proxmox</span><span class="tag">Debian 12</span><span class="tag">pfSense</span><span class="tag">Réseau</span>
-    </div>
+    <a class="card project-link" href="#mission-0">
+      <h3>Mission AP 0 – Infrastructure réseau virtualisée</h3>
+      <p>Préparation d’un serveur Debian/Proxmox, configuration d’une DMZ, du pare-feu pfSense, du switch et de services d’administration.</p>
+      <span class="tag">Proxmox</span><span class="tag">Debian 12</span><span class="tag">pfSense</span><span class="tag">Bash</span><span class="tag">HAProxy</span>
+      <p class="card-more">Voir les réalisations →</p>
+    </a>
+    <a class="card project-link" href="#mission-1">
+      <h3>Mission AP 1 – VLAN et Active Directory</h3>
+      <p>Segmentation du réseau en VLAN, configuration du routage et des services réseau, puis mise en place d’un environnement Windows Server avec Active Directory et GPO.</p>
+      <span class="tag">VLAN</span><span class="tag">Switch HP</span><span class="tag">pfSense</span><span class="tag">Windows Server</span><span class="tag">GPO</span>
+      <p class="card-more">Voir les réalisations →</p>
+    </a>
     <div class="card">
       <h3>Contrôleur de domaine Windows Server Core</h3>
       <p>Travaux pratiques en machine virtuelle VirtualBox : configuration réseau en PowerShell et promotion d’un serveur Windows Server Core en contrôleur de domaine.</p>
       <span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">PowerShell</span>
     </div>
   </div>
-  <p style="color:var(--muted);font-size:.9rem">D’autres réalisations viendront compléter cette page au fil de l’année.</p>
+  <p style="color:var(--muted);font-size:.9rem">Les missions AP 2 et 3 seront ajoutées lorsqu’elles seront disponibles.</p>
 </section>
 
 <section id="parcours">
@@ -106,6 +116,57 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem}
   </div>
 </section>
 </div>
+<div class="view" id="v-mission-0">
+  <a class="back" href="#projets">← Retour aux projets</a>
+  <header style="padding-top:20px">
+    <p class="week">Atelier de professionnalisation · Mission 0</p>
+    <h1>Préparation d’une infrastructure réseau virtualisée</h1>
+    <p class="sub">Mise en place d’un environnement Debian / Proxmox avec segmentation réseau, pare-feu et services d’administration.</p>
+  </header>
+  <section><h2>Contexte et objectif</h2>
+    <p>Cette mission consiste à préparer une infrastructure virtualisée organisée autour d’un serveur Proxmox. L’environnement comprend un système Debian, plusieurs zones réseau (WAN, LAN et DMZ), un pare-feu pfSense et des équipements à administrer.</p>
+  </section>
+  <section><h2>Réalisations</h2>
+    <div class="grid">
+      <div class="card"><h3>Préparation du serveur Debian</h3><ul><li>Modification du nom de la machine pour identifier le serveur DMZ.</li><li>Mise à jour de la configuration des dépôts APT dans <code>sources.list</code>.</li><li>Installation et activation du service SSH.</li><li>Modification de la configuration SSH, notamment du port d’accès.</li></ul><span class="tag">Debian 12</span><span class="tag">Linux</span><span class="tag">SSH</span></div>
+      <div class="card"><h3>Organisation de l’infrastructure Proxmox</h3><ul><li>Prise en compte du stockage des machines virtuelles sur SSD et des conteneurs sur disque HDD.</li><li>Préparation de scripts Bash pour arrêter automatiquement les conteneurs et les machines virtuelles.</li><li>Ordonnancement des scripts d’arrêt à l’aide de cron.</li></ul><span class="tag">Proxmox</span><span class="tag">Bash</span><span class="tag">Cron</span></div>
+      <div class="card"><h3>Configuration réseau et sécurité</h3><ul><li>Accès à l’administration pfSense en SSH.</li><li>Travail sur les règles de filtrage des interfaces WAN, LAN et DMZ.</li><li>Configuration et vérification de règles NAT.</li><li>Renommage du switch et attribution d’une adresse IP sur le réseau LAN.</li></ul><span class="tag">pfSense</span><span class="tag">Pare-feu</span><span class="tag">NAT</span><span class="tag">Switch</span></div>
+      <div class="card"><h3>Services en DMZ</h3><ul><li>Configuration réseau de machines dédiées dans la DMZ.</li><li>Installation du paquet HAProxy et vérification de l’état du service sur la première machine documentée.</li></ul><span class="tag">DMZ</span><span class="tag">HAProxy</span></div>
+    </div>
+  </section>
+  <section><h2>Compétences mobilisées</h2><p>Administration Linux, gestion d’une plateforme de virtualisation, adressage IP, segmentation réseau, configuration d’un pare-feu, accès distant sécurisé et automatisation de tâches système.</p>
+    <div class="note"><b>Environnement technique :</b> Proxmox, Debian 12, pfSense, SSH, Bash, cron, switch réseau et HAProxy.</div>
+  </section>
+  <section><h2>Apports de la mission</h2><p>Cette mission m’a permis de travailler sur les différentes couches d’une infrastructure : préparation du système, gestion des machines virtualisées, administration réseau et mise en place de règles de sécurité. J’ai également abordé l’automatisation de l’arrêt des équipements grâce à des scripts Bash.</p></section>
+  <section><h2>Illustrations</h2><p>Les captures de la documentation technique peuvent être ajoutées ici pour montrer la configuration Debian, les scripts d’arrêt, les règles pfSense et l’état du service HAProxy. Les identifiants, mots de passe et paramètres internes sensibles ne doivent pas apparaître sur le site public.</p></section>
+</div>
+
+<div class="view" id="v-mission-1">
+  <a class="back" href="#projets">← Retour aux projets</a>
+  <header style="padding-top:20px">
+    <p class="week">Atelier de professionnalisation · Mission 1</p>
+    <h1>Segmentation réseau et administration Active Directory</h1>
+    <p class="sub">Mise en place de VLAN et configuration d’un environnement Windows Server avec contrôleurs de domaine et stratégies de groupe.</p>
+  </header>
+  <section><h2>Contexte et objectif</h2>
+    <p>Cette mission porte sur la séparation logique des équipements du réseau et la mise en place d’un environnement de gestion centralisée des utilisateurs et des ordinateurs avec Active Directory.</p>
+  </section>
+  <section><h2>Réalisations</h2>
+    <div class="grid">
+      <div class="card"><h3>Création des VLAN sur le switch HP</h3><ul><li>Création du VLAN 31 dédié aux serveurs.</li><li>Création du VLAN 32 dédié aux clients.</li><li>Affectation des ports du switch aux VLAN correspondants.</li></ul><span class="tag">VLAN 31</span><span class="tag">VLAN 32</span><span class="tag">Switch HP</span></div>
+      <div class="card"><h3>Configuration de pfSense</h3><ul><li>Création et affectation des interfaces SERVEURS et CLIENTS.</li><li>Configuration des adresses IP fixes servant de passerelles aux deux réseaux.</li><li>Configuration du lien trunk entre le switch et le pare-feu : VLAN tagués sur le lien physique et ports d’accès non tagués.</li></ul><span class="tag">pfSense</span><span class="tag">Trunk</span><span class="tag">Adressage IP</span></div>
+      <div class="card"><h3>Règles de filtrage et DHCP</h3><ul><li>Création des règles de pare-feu sur les interfaces SERVEURS et CLIENTS.</li><li>Autorisation notamment des accès Internet et du protocole DNS selon les règles définies.</li><li>Configuration du service DHCP sur les deux interfaces avec les plages d’adresses prévues dans la documentation.</li></ul><span class="tag">Firewall</span><span class="tag">DHCP</span><span class="tag">DNS</span></div>
+      <div class="card"><h3>Déploiement d’Active Directory</h3><ul><li>Configuration du domaine Active Directory.</li><li>Mise en place de deux contrôleurs de domaine, DC1 et DC2.</li><li>Création d’objets ordinateurs et d’un compte utilisateur pour le jeu d’essai.</li><li>Configuration du nom et des paramètres réseau du second contrôleur de domaine.</li></ul><span class="tag">Windows Server</span><span class="tag">Active Directory</span></div>
+      <div class="card"><h3>Stratégies de groupe (GPO)</h3><ul><li>Création et consultation des objets de stratégie de groupe.</li><li>Configuration des autorisations et de la délégation pour les stratégies documentées.</li><li>Vérification de l’état des GPO et de leur liaison à l’organisation concernée.</li></ul><span class="tag">GPO</span><span class="tag">Gestion des droits</span></div>
+    </div>
+  </section>
+  <section><h2>Compétences mobilisées</h2><p>Segmentation en VLAN, configuration d’un switch, interfaces réseau pfSense, règles de filtrage, DHCP, administration Windows Server, gestion d’un domaine Active Directory et stratégies de groupe.</p>
+    <div class="note"><b>Environnement technique :</b> switch HP, pfSense, VLAN, Windows Server, Active Directory et GPO.</div>
+  </section>
+  <section><h2>Apports de la mission</h2><p>Cette mission m’a permis de mettre en pratique la segmentation d’un réseau en séparant les équipements serveurs et clients, puis de configurer les services réseau associés. J’ai également découvert l’administration centralisée d’un domaine Windows et la gestion des paramètres et autorisations à l’aide des GPO.</p></section>
+  <section><h2>Illustrations</h2><p>Les captures pertinentes pourront présenter la configuration des VLAN sur le switch, les interfaces et règles pfSense, les contrôleurs de domaine et les GPO. Les noms de comptes personnels et les informations internes seront anonymisés si nécessaire.</p></section>
+</div>
+
 <div class="view" id="v-stage">
   <a class="back" href="#accueil">← Retour à l’accueil</a>
   <header style="padding-top:20px">
@@ -143,10 +204,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:.9rem}
 <footer>© 2026 Gabriel Binet · <a href="mailto:binetgabriel51@gmail.com" style="color:var(--accent)">binetgabriel51@gmail.com</a> · <a href="https://www.linkedin.com/in/gabriel-binet-401125437/" target="_blank" rel="noopener" style="color:var(--accent)">LinkedIn</a></footer>
 </div>
 <script>
-function route(){var h=(location.hash||"").slice(1),st=h==="stage-midas";
-document.getElementById("v-accueil").className="view"+(st?"":" on");
-document.getElementById("v-stage").className="view"+(st?" on":"");
-var t=(!st&&h)?document.getElementById(h):null;
+function route(){var h=(location.hash||"").slice(1),views=["stage-midas","mission-0","mission-1"],active=views.indexOf(h)>=0;
+document.getElementById("v-accueil").className="view"+(active?"":" on");
+views.forEach(function(v){var el=document.getElementById("v-"+v);if(el)el.className="view"+(h===v?" on":"")});
+var t=(!active&&h)?document.getElementById(h):null;
 if(t){t.scrollIntoView()}else{window.scrollTo(0,0)}}
 window.addEventListener("hashchange",route);route();
 </script>
